@@ -16,7 +16,6 @@ function plant_flower(x, y, color)
     set_brush(color)
     draw_star(20, x=x, y=y)
     # Manually trigger our magic rule
-    import .Automation: trigger_event
     trigger_event(:star_planted, x, y)
 end
 

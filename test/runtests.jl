@@ -4,6 +4,58 @@ using JuliaForChildren
 
 @testset "JuliaForChildren.jl" begin
 
+    @testset "Canvas, drawing and check_mission work together" begin
+        cd(mktempdir()) do
+            @test Canvas(200, 200) == "Canvas is ready! Let's draw!"
+            set_brush("blue")
+            draw_circle(10, x=5)
+            draw_square(10)
+            draw_star(10)
+            state = JuliaForChildren.Missions.GLOBAL_STATE
+            @test (state.circles_drawn, state.squares_drawn, state.stars_drawn) == (1, 1, 1)
+            mission = Mission("m", "One circle", "Shapes", [
+                Exercise("e", "Draw 1 circle", "1 circle", "Canvas()",
+                         s -> (s.circles_drawn == 1, "one circle")),
+            ])
+            @test occursin("GREAT JOB", check_mission(mission, 1))
+            Canvas()
+            @test state.circles_drawn == 0
+        end
+    end
+
+    @testset "make_slides writes one PDF page per slide" begin
+        cd(mktempdir()) do
+            @test occursin("slides.pdf", make_slides("slides", ["One", "Two", "Three"]))
+            @test startswith(read("slides.pdf", String), "%PDF")
+            # Page objects are compressed, so count streams: each page adds the same number
+            streams(n) = (make_slides("n", fill("Slide", n)); count("endstream", read("n.pdf", String)))
+            @test streams(3) - streams(1) == 2 * (streams(2) - streams(1)) > 0
+        end
+    end
+
+    @testset "Color names work as symbols and strings" begin
+        cd(mktempdir()) do
+            Canvas(200, 200)
+            for color in (:red, "gold")
+                set_brush(color)
+                draw_circle(10)
+                set_robot_color(color)
+                move_forward(10)
+            end
+            set_robot_color(:black)
+            @test JuliaForChildren.Missions.GLOBAL_STATE.colors_used == Set([:red, "gold"])
+            @test occursin("bot.png", make_avatar("bot"; color=:blue))
+            @test isfile("bot.png")
+        end
+    end
+
+    @testset "trigger_event is exported" begin
+        fired = Ref(0)
+        when(:exported_event, () -> (fired[] += 1))
+        trigger_event(:exported_event)
+        @test fired[] == 1
+    end
+
     # -----------------------------------------------------------------------
     # Missions
     # -----------------------------------------------------------------------

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 module Automation
 
-export MagicRule, when, check_rules!
+export MagicRule, when, trigger_event
 
 struct MagicRule
     event_type::Symbol

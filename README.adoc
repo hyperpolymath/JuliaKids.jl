@@ -35,19 +35,22 @@ JuliaForChildren.jl is designed to make the first steps into programming a joyfu
 ----
 using JuliaForChildren
 
-# Load a fun lesson on loops
-lesson = load_lesson("shapes-and-loops")
+# A mission has exercises, and each exercise has a check
+mission = Mission("m1", "Circle Party", "Loops and Shapes", [
+    Exercise("e1", "Draw 5 blue circles!", "Goal: 5 circles on the canvas.", "Canvas()",
+             state -> state.circles_drawn == 5 ? (true, "Five circles!") :
+                      (false, "We want exactly 5 circles.")),
+])
 
 # Kids write simple code to draw
-# Exercise: "Draw 5 blue circles!"
-run_exercise(lesson, code="""
+Canvas()
+set_brush("blue")
 for i in 1:5
-    draw_circle(color=:blue, x=i*10)
+    draw_circle(20, x = i * 40 - 120)
 end
-""")
 
-# Check progress and badges
-report = build_progress_report(learner)
+# Check the work
+println(check_mission(mission, 1))
 ----
 
 == Suggested Tech Stack

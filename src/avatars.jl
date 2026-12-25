@@ -15,7 +15,7 @@ function make_avatar(name; style=:robot, color=:blue)
     background("white")
     origin()
     
-    setcolor(color)
+    setcolor(color isa Symbol ? string(color) : color)
     if style == :robot
         rect(Point(-50, -50), 100, 100, :fill) # Head
         setcolor("white")

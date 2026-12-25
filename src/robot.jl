@@ -61,7 +61,7 @@ function move_forward(d)
     new_y = JULIET.y + d * sin(rad)
     
     if JULIET.drawing
-        setcolor(JULIET.color)
+        setcolor(JULIET.color isa Symbol ? string(JULIET.color) : JULIET.color)
         line(Point(JULIET.x, JULIET.y), Point(new_x, new_y), :stroke)
     end
     
