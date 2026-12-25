@@ -66,7 +66,10 @@ function make_slides(filename, slide_titles::Vector{String})
     # We use Luxor to draw slides into a PDF
     Drawing(800, 600, filename)
     
-    for title in slide_titles
+    for (i, title) in enumerate(slide_titles)
+        # Start a new PDF page for every slide after the first
+        i > 1 && Luxor.Cairo.show_page(Luxor.currentdrawing().cr)
+
         background("white")
         setcolor("darkblue")
         fontsize(40)
@@ -76,8 +79,6 @@ function make_slides(filename, slide_titles::Vector{String})
         fontsize(12)
         setcolor("gray")
         text("Made with Julia", Point(750, 580), halign=:right)
-        
-        newpage()
     end
     
     finish()

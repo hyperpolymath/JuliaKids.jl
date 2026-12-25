@@ -3,7 +3,7 @@ module Missions
 
 using JSON3
 
-export Mission, Exercise, load_mission, start_mission, check_mission
+export Mission, Exercise, check_mission
 
 struct Exercise
     id::String

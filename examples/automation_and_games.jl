@@ -1,5 +1,4 @@
 using JuliaForChildren
-import .Automation: trigger_event
 
 # 1. Setup some Magic Rules (Automation)
 println(when(:homework_done, () -> begin

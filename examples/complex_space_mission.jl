@@ -1,6 +1,5 @@
 using JuliaForChildren
 using DataFrames
-import .Automation: trigger_event
 
 # COMPLEX EXAMPLE: Interplanetary Data Mission
 # Goal: Monitor a KSP rocket, log data to a report, and build a base in Minecraft.
@@ -15,7 +14,7 @@ when(:high_altitude, (alt) -> begin
     println("MISSION CONTROL: Target altitude reached: $alt meters")
     # Build a beacon in Minecraft at that altitude
     place_block(0, Int(round(alt/100)), 0, Blocks.diamond)
-    minecraft_chat("Beacon placed at altitude $alt!")
+    minecraft_chat("Beacon placed at altitude $(alt)!")
 end)
 
 # 2. Start the Mission

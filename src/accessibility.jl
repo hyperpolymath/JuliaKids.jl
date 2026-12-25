@@ -12,7 +12,7 @@ Great for accessibility or just making your robot talk!
 function speak(text)
     # Placeholder for cross-platform TTS (e.g., `say` on macOS, `espeak` on Linux)
     # In a real implementation, we'd detect the OS and call the right command.
-    println("[🔊 Speaking]: "$text"")
+    println("[🔊 Speaking]: \"$text\"")
 end
 
 """

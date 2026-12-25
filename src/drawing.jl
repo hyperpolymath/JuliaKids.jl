@@ -12,7 +12,8 @@ export Canvas, draw_circle, draw_square, draw_star, set_brush, finish_drawing
 Creates a new drawing area for your art!
 """
 function Canvas(w=500, h=500)
-    Drawing(w, h, :png)
+    # `Drawing` alone is this module; the drawing type is Luxor's
+    Luxor.Drawing(w, h, :png)
     origin() # Move (0,0) to the center of the screen
     background("white")
     
@@ -31,7 +32,7 @@ end
 Changes the color of your pen. You can use names like :red, :blue, "gold", etc.
 """
 function set_brush(c)
-    setcolor(c)
+    setcolor(c isa Symbol ? string(c) : c) # Luxor takes color names as strings
     push!(GLOBAL_STATE.colors_used, c)
 end
 
