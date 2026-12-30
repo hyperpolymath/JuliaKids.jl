@@ -16,7 +16,10 @@ mission planning, game development, and collaborative coding.
 # Example
 ```julia
 using JuliaForChildren
-mission = create_mission("Draw a Star", difficulty=:beginner)
+mission = Mission("m1", "Draw a Star", "Shapes", [
+    Exercise("e1", "Draw a star!", "Goal: a star on the canvas.",
+             "Canvas()", state -> (true, "Done!")),
+])
 ```
 """
 module JuliaForChildren
