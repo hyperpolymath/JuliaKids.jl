@@ -1,5 +1,6 @@
 name = "JuliaForChildren"
-uuid = "c1c96f90-3ae4-433d-aa60-06e66792fdf1"
+# UUIDv8 (ADR-008 profile C): domain julia-package-identity, name github.com/hyperpolymath/JuliaKids.jl
+uuid = "45d5799a-948f-8b74-b889-6acfbf6fb8f4"
 authors = ["Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>"]
 version = "0.1.1"
 license = "MPL-2.0"
