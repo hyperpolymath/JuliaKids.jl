@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-# Copyright (c) {{CURRENT_YEAR}} {{AUTHOR}} (hyperpolymath) <{{AUTHOR_EMAIL}}>
+# Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
 #
 # RSR Standard Justfile Template
 # https://just.systems/man/en/
@@ -18,7 +18,7 @@ set positional-arguments := true
 import? "contractile.just"
 
 # Project metadata — customize these
-project := "{{PROJECT_NAME}}"
+project := "JuliaKids.jl"
 version := "0.1.0"
 tier := "infrastructure"  # 1 | 2 | infrastructure
 
@@ -562,7 +562,7 @@ guix-build:
     guix build -f build/guix.scm
 
 # Enter Guix development shell (fallback)
-guix-shell:
+guix-shell-fallback:
     @if [ -f "flake.guix" ]; then guix develop; else echo "No flake.guix"; fi
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -692,14 +692,14 @@ doctor:
     check "git"               git       "2.40" 
     check "Zig"               zig       "0.13" 
     check "Julia"             julia     "1.10" 
-# Optional tools
-if command -v panic-attack >/dev/null 2>&1; then
+    # Optional tools
+    if command -v panic-attack >/dev/null 2>&1; then
     echo "  [OK]   panic-attack — available"
     PASS=$((PASS + 1))
-else
+    else
     echo "  [WARN] panic-attack — not found (pre-commit scanner)"
     WARN=$((WARN + 1))
-fi
+    fi
     echo ""
     echo "  Result: $PASS passed, $FAIL failed, $WARN warnings"
     if [ "$FAIL" -gt 0 ]; then
@@ -715,10 +715,10 @@ heal:
     echo "  Juliakids.Jl Heal — Automatic Tool Installation"
     echo "═══════════════════════════════════════════════════"
     echo ""
-if ! command -v just >/dev/null 2>&1; then
+    if ! command -v just >/dev/null 2>&1; then
     echo "Installing just..."
     cargo install just 2>/dev/null || echo "Install just from https://just.systems"
-fi
+    fi
     echo ""
     echo "Heal complete. Run 'just doctor' to verify."
 
@@ -758,16 +758,16 @@ help-me:
     echo "  Juliakids.Jl — Common Workflows"
     echo "═══════════════════════════════════════════════════"
     echo ""
-echo "FIRST TIME SETUP:"
-echo "  just doctor           Check toolchain"
-echo "  just heal             Fix missing tools"
-echo "" 
-echo "PRE-COMMIT:"
-echo "  just assail           Run panic-attacker scan"
-echo ""
-echo "LEARN:"
-echo "  just tour             Guided project tour"
-echo "  just default          List all recipes" 
+    echo "FIRST TIME SETUP:"
+    echo "  just doctor           Check toolchain"
+    echo "  just heal             Fix missing tools"
+    echo ""
+    echo "PRE-COMMIT:"
+    echo "  just assail           Run panic-attacker scan"
+    echo ""
+    echo "LEARN:"
+    echo "  just tour             Guided project tour"
+    echo "  just default          List all recipes"
 
 
 # Print the current CRG grade (reads from READINESS.md '**Current Grade:** X' line)
